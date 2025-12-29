@@ -126,34 +126,37 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Dashboard</h1>
-          <div className="w-24 h-1 bg-primary-600 mx-auto"></div>
+        <div className="text-center mb-10 animate-fade-in">
+          <h1 className="text-5xl font-bold gradient-text mb-3 drop-shadow-[0_0_15px_rgba(14,165,233,0.5)]">Dashboard</h1>
+          <div className="w-32 h-1.5 bg-gradient-to-r from-primary-400 via-primary-600 to-primary-400 mx-auto rounded-full shadow-[0_0_10px_rgba(14,165,233,0.5)]"></div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-lg p-8">
+        <div className="glow-border rounded-2xl shadow-2xl p-10 hover:shadow-glow transition-all duration-300 animate-scale-in">
           {updateStatus === 'success' && (
-            <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-              <p className="text-green-800 font-medium">
-                ✓ Profile updated successfully!
+            <div className="mb-6 p-4 bg-green-900/30 border-l-4 border-green-400 rounded-lg animate-slide-down glow-border">
+              <p className="text-green-300 font-bold flex items-center">
+                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                Profile updated successfully!
               </p>
             </div>
           )}
 
           {updateStatus === 'error' && errors.submit && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-red-800 font-medium">{errors.submit}</p>
+            <div className="mb-6 p-4 bg-red-900/30 border-l-4 border-red-400 rounded-lg animate-slide-down glow-border">
+              <p className="text-red-300 font-medium">{errors.submit}</p>
             </div>
           )}
 
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-semibold text-gray-900">Profile Information</h2>
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-3xl font-bold text-white drop-shadow-[0_0_8px_rgba(14,165,233,0.3)]">Profile Information</h2>
             {!isEditing && (
               <button
                 onClick={() => setIsEditing(true)}
-                className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
+                className="px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white rounded-xl font-semibold hover:from-primary-700 hover:to-primary-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
               >
                 Edit Profile
               </button>
@@ -161,24 +164,24 @@ const Dashboard = () => {
           </div>
 
           {!isEditing ? (
-            <div className="space-y-4">
+            <div className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-500 mb-1">PRN</label>
-                  <p className="text-lg text-gray-900 font-medium">{user.prn}</p>
-                  <p className="text-xs text-gray-500 mt-1">(Not editable)</p>
+                <div className="p-5 glow-border rounded-xl">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">PRN</label>
+                  <p className="text-xl text-white font-bold drop-shadow-[0_0_8px_rgba(14,165,233,0.3)]">{user.prn}</p>
+                  <p className="text-xs text-gray-400 mt-2">(Not editable)</p>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-500 mb-1">Mobile Number</label>
-                  <p className="text-lg text-gray-900">{user.mobile}</p>
+                <div className="p-5 glow-border rounded-xl">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">Mobile Number</label>
+                  <p className="text-xl text-white font-semibold">{user.mobile}</p>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-500 mb-1">Email</label>
-                  <p className="text-lg text-gray-900">{user.email}</p>
+                <div className="p-5 glow-border rounded-xl">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">Email</label>
+                  <p className="text-xl text-white font-semibold">{user.email}</p>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-500 mb-1">Member Since</label>
-                  <p className="text-lg text-gray-900">
+                <div className="p-5 glow-border rounded-xl">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">Member Since</label>
+                  <p className="text-xl text-white font-semibold">
                     {new Date(user.created_at).toLocaleDateString('en-US', {
                       year: 'numeric',
                       month: 'long',
@@ -192,18 +195,18 @@ const Dashboard = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">PRN</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">PRN</label>
                   <input
                     type="text"
                     value={user.prn}
                     disabled
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-600 cursor-not-allowed"
+                    className="w-full px-4 py-3 border border-gray-600 rounded-lg bg-gray-800 text-gray-400 cursor-not-allowed"
                   />
-                  <p className="mt-1 text-xs text-gray-500">PRN cannot be changed</p>
+                  <p className="mt-1 text-xs text-gray-400">PRN cannot be changed</p>
                 </div>
 
                 <div>
-                  <label htmlFor="mobile" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="mobile" className="block text-sm font-semibold text-gray-200 mb-2">
                     Mobile Number
                   </label>
                   <input
@@ -212,18 +215,18 @@ const Dashboard = () => {
                     name="mobile"
                     value={formData.mobile}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                      errors.mobile ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full px-5 py-3.5 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 glow-border ${
+                      errors.mobile ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                     }`}
                     placeholder="10-digit mobile number"
                   />
                   {errors.mobile && (
-                    <p className="mt-1 text-sm text-red-600">{errors.mobile}</p>
+                    <p className="mt-2 text-sm text-red-400 font-medium">{errors.mobile}</p>
                   )}
                 </div>
 
                 <div className="md:col-span-2">
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="email" className="block text-sm font-semibold text-gray-200 mb-2">
                     Email
                   </label>
                   <input
@@ -232,24 +235,34 @@ const Dashboard = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                      errors.email ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full px-5 py-3.5 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 glow-border ${
+                      errors.email ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                     }`}
                     placeholder="your.email@example.com"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+                    <p className="mt-2 text-sm text-red-400 font-medium">{errors.email}</p>
                   )}
                 </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex gap-4 pt-4">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                  className="px-8 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white rounded-xl font-semibold hover:from-primary-700 hover:to-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
                 >
-                  {isSubmitting ? 'Saving...' : 'Save Changes'}
+                  {isSubmitting ? (
+                    <span className="flex items-center">
+                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Saving...
+                    </span>
+                  ) : (
+                    'Save Changes'
+                  )}
                 </button>
                 <button
                   type="button"
@@ -261,7 +274,7 @@ const Dashboard = () => {
                     });
                     setErrors({});
                   }}
-                  className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition"
+                  className="px-8 py-3 bg-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-300 transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -269,17 +282,17 @@ const Dashboard = () => {
             </form>
           )}
 
-          <div className="mt-8 pt-6 border-t border-gray-200 space-y-4">
+          <div className="mt-10 pt-8 border-t border-gray-200 space-y-4">
             <Link
               to="/admin/events"
-              className="inline-block px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
+              className="inline-block px-8 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white rounded-xl font-semibold hover:from-primary-700 hover:to-primary-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
             >
               Go to Admin Portal
             </Link>
             <div>
               <button
                 onClick={handleLogout}
-                className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+                className="px-8 py-3 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-xl font-semibold hover:from-red-700 hover:to-red-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
               >
                 Logout
               </button>

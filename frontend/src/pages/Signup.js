@@ -217,27 +217,27 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-primary-100 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Sign Up</h1>
-          <p className="text-gray-600">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md mx-auto animate-fade-in">
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-bold gradient-text mb-3 animate-slide-down drop-shadow-[0_0_15px_rgba(14,165,233,0.5)]">Sign Up</h1>
+          <p className="text-gray-300 text-lg">
             {step === 1 ? 'Create your account to join Code Vimarsh' : 'Verify your email address'}
           </p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-xl p-8">
+        <div className="glow-border rounded-2xl shadow-2xl p-10 hover:shadow-glow transition-all duration-300">
           {errors.submit && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-red-800 text-sm">{errors.submit}</p>
+            <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-lg animate-slide-down">
+              <p className="text-red-800 text-sm font-medium">{errors.submit}</p>
             </div>
           )}
 
           {step === 1 ? (
-            <form onSubmit={handleSendOTP} className="space-y-5">
+            <form onSubmit={handleSendOTP} className="space-y-6">
               <div>
-                <label htmlFor="prn" className="block text-sm font-medium text-gray-700 mb-2">
-                  PRN <span className="text-red-500">*</span>
+                <label htmlFor="prn" className="block text-sm font-semibold text-gray-200 mb-2">
+                  PRN <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -245,20 +245,20 @@ const Signup = () => {
                   name="prn"
                   value={formData.prn}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                    errors.prn ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-5 py-3.5 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 glow-border ${
+                    errors.prn ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                   }`}
                   placeholder="Enter your PRN"
                   required
                 />
                 {errors.prn && (
-                  <p className="mt-1 text-sm text-red-600">{errors.prn}</p>
+                  <p className="mt-2 text-sm text-red-400 font-medium">{errors.prn}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="mobile" className="block text-sm font-medium text-gray-700 mb-2">
-                  Mobile Number <span className="text-red-500">*</span>
+                <label htmlFor="mobile" className="block text-sm font-semibold text-gray-200 mb-2">
+                  Mobile Number <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="tel"
@@ -266,20 +266,20 @@ const Signup = () => {
                   name="mobile"
                   value={formData.mobile}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                    errors.mobile ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-5 py-3.5 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 glow-border ${
+                    errors.mobile ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                   }`}
                   placeholder="10-digit mobile number"
                   required
                 />
                 {errors.mobile && (
-                  <p className="mt-1 text-sm text-red-600">{errors.mobile}</p>
+                  <p className="mt-2 text-sm text-red-400 font-medium">{errors.mobile}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  Email <span className="text-red-500">*</span>
+                <label htmlFor="email" className="block text-sm font-semibold text-gray-200 mb-2">
+                  Email <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="email"
@@ -287,23 +287,23 @@ const Signup = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                    errors.email ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-5 py-3.5 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 glow-border ${
+                    errors.email ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                   }`}
                   placeholder="your.email@example.com"
                   required
                 />
                 {errors.email && (
-                  <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+                  <p className="mt-2 text-sm text-red-400 font-medium">{errors.email}</p>
                 )}
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-gray-400">
                   We'll send an OTP to this email for verification
                 </p>
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                  Password <span className="text-red-500">*</span>
+                <label htmlFor="password" className="block text-sm font-semibold text-gray-200 mb-2">
+                  Password <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="password"
@@ -311,20 +311,20 @@ const Signup = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                    errors.password ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-5 py-3.5 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 glow-border ${
+                    errors.password ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                   }`}
                   placeholder="Minimum 6 characters"
                   required
                 />
                 {errors.password && (
-                  <p className="mt-1 text-sm text-red-600">{errors.password}</p>
+                  <p className="mt-2 text-sm text-red-400 font-medium">{errors.password}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-2">
-                  Confirm Password <span className="text-red-500">*</span>
+                <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-200 mb-2">
+                  Confirm Password <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="password"
@@ -332,48 +332,58 @@ const Signup = () => {
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                    errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-5 py-3.5 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 glow-border ${
+                    errors.confirmPassword ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                   }`}
                   placeholder="Re-enter your password"
                   required
                 />
                 {errors.confirmPassword && (
-                  <p className="mt-1 text-sm text-red-600">{errors.confirmPassword}</p>
+                  <p className="mt-2 text-sm text-red-400 font-medium">{errors.confirmPassword}</p>
                 )}
               </div>
 
               <button
                 type="submit"
                 disabled={isSendingOTP}
-                className="w-full bg-primary-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
+                className="w-full bg-gradient-to-r from-primary-600 to-primary-500 text-white py-4 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:from-primary-700 hover:to-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] transition-all duration-200"
               >
-                {isSendingOTP ? 'Sending OTP...' : 'Send OTP to Email'}
+                {isSendingOTP ? (
+                  <span className="flex items-center justify-center">
+                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Sending OTP...
+                  </span>
+                ) : (
+                  'Send OTP to Email'
+                )}
               </button>
             </form>
           ) : (
             <form onSubmit={handleVerifyOTP} className="space-y-5">
-              <div className="text-center mb-6">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
-                  <svg className="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="text-center mb-8 animate-scale-in">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary-900 to-primary-800 rounded-full mb-6 shadow-lg glow-border">
+                  <svg className="w-10 h-10 text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">Check Your Email</h2>
-                <p className="text-gray-600 mb-2">
+                <h2 className="text-3xl font-bold text-white mb-3 drop-shadow-[0_0_8px_rgba(14,165,233,0.3)]">Check Your Email</h2>
+                <p className="text-gray-300 mb-2 text-lg">
                   We've sent a 6-digit OTP to
                 </p>
-                <p className="text-primary-600 font-semibold">{formData.email}</p>
+                <p className="text-primary-300 font-bold text-lg drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]">{formData.email}</p>
                 {otpTimer > 0 && (
-                  <p className="text-sm text-gray-500 mt-2">
-                    OTP expires in: <span className="font-semibold text-primary-600">{formatTime(otpTimer)}</span>
+                  <p className="text-sm text-gray-400 mt-3">
+                    OTP expires in: <span className="font-bold text-primary-300 text-base drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]">{formatTime(otpTimer)}</span>
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="otp" className="block text-sm font-medium text-gray-700 mb-2">
-                  Enter OTP <span className="text-red-500">*</span>
+                <label htmlFor="otp" className="block text-sm font-semibold text-gray-200 mb-2">
+                  Enter OTP <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -382,23 +392,33 @@ const Signup = () => {
                   value={otp}
                   onChange={handleOtpChange}
                   maxLength={6}
-                  className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-center text-2xl font-mono tracking-widest ${
-                    errors.otp ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full px-5 py-4 bg-gray-800 text-gray-100 border-2 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-center text-3xl font-mono tracking-[0.5em] transition-all duration-200 glow-border ${
+                    errors.otp ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:border-primary-400'
                   }`}
                   placeholder="000000"
                   required
                 />
                 {errors.otp && (
-                  <p className="mt-1 text-sm text-red-600">{errors.otp}</p>
+                  <p className="mt-2 text-sm text-red-400 font-medium">{errors.otp}</p>
                 )}
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting || otp.length !== 6}
-                className="w-full bg-primary-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
+                className="w-full bg-gradient-to-r from-primary-600 to-primary-500 text-white py-4 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:from-primary-700 hover:to-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] transition-all duration-200"
               >
-                {isSubmitting ? 'Verifying...' : 'Verify OTP & Sign Up'}
+                {isSubmitting ? (
+                  <span className="flex items-center justify-center">
+                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Verifying...
+                  </span>
+                ) : (
+                  'Verify OTP & Sign Up'
+                )}
               </button>
 
               <div className="text-center">
@@ -431,10 +451,10 @@ const Signup = () => {
             </form>
           )}
 
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+          <div className="mt-8 text-center">
+            <p className="text-sm text-gray-300">
               Already have an account?{' '}
-              <Link to="/login" className="text-primary-600 font-semibold hover:text-primary-700">
+              <Link to="/login" className="text-primary-400 font-bold hover:text-primary-300 hover:underline transition-colors drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]">
                 Login here
               </Link>
             </p>

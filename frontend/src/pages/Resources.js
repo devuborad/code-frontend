@@ -86,26 +86,26 @@ const Resources = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Resources</h1>
-          <div className="w-24 h-1 bg-primary-600 mx-auto mb-4"></div>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <h1 className="text-4xl font-bold text-white mb-4 drop-shadow-[0_0_10px_rgba(14,165,233,0.3)]">Resources</h1>
+          <div className="w-32 h-1.5 bg-gradient-to-r from-primary-400 via-primary-600 to-primary-400 mx-auto mb-4 rounded-full shadow-[0_0_10px_rgba(14,165,233,0.5)]"></div>
+          <p className="text-lg text-gray-300 max-w-3xl mx-auto">
             Curated learning resources to help you master various domains of computer science and technology.
           </p>
         </div>
 
         <div className="space-y-8">
           {resourceCategories.map((category, index) => (
-            <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden">
-              <div className="bg-gradient-to-r from-primary-600 to-primary-700 px-6 py-4">
-                <h2 className="text-2xl font-bold text-white flex items-center gap-3">
+            <div key={index} className="glow-border rounded-2xl overflow-hidden hover:shadow-glow transition-all duration-300">
+              <div className="bg-gradient-to-r from-primary-600 via-primary-500 to-primary-600 px-6 py-4 shadow-lg">
+                <h2 className="text-2xl font-bold text-white flex items-center gap-3 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]">
                   <span className="text-3xl">{category.icon}</span>
                   {category.title}
                 </h2>
               </div>
-              <div className="p-6">
+              <div className="p-6 bg-gray-800/50">
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {category.resources.map((resource, idx) => (
                     <a
@@ -113,14 +113,14 @@ const Resources = () => {
                       href={resource.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block p-4 border-2 border-gray-200 rounded-lg hover:border-primary-500 hover:shadow-md transition duration-200 group"
+                      className="block p-4 glow-border rounded-xl hover:shadow-glow transition-all duration-300 hover-lift group"
                     >
-                      <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-primary-600 transition">
+                      <h3 className="font-semibold text-white mb-2 group-hover:text-primary-300 transition drop-shadow-[0_0_8px_rgba(14,165,233,0.3)]">
                         {resource.name}
                       </h3>
-                      <p className="text-sm text-gray-600">{resource.desc}</p>
-                      <div className="mt-2 text-primary-600 text-sm font-medium">
-                        Visit → <span className="group-hover:underline">{new URL(resource.url).hostname}</span>
+                      <p className="text-sm text-gray-300">{resource.desc}</p>
+                      <div className="mt-2 text-primary-400 text-sm font-medium drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]">
+                        Visit → <span className="group-hover:underline text-primary-300">{new URL(resource.url).hostname}</span>
                       </div>
                     </a>
                   ))}
@@ -130,16 +130,16 @@ const Resources = () => {
           ))}
         </div>
 
-        <div className="mt-12 bg-primary-50 rounded-lg p-8 text-center">
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">
+        <div className="mt-12 glow-border rounded-2xl p-8 text-center hover:shadow-glow transition-all duration-300">
+          <h3 className="text-xl font-semibold text-white mb-2 drop-shadow-[0_0_8px_rgba(14,165,233,0.3)]">
             Have a resource to suggest?
           </h3>
-          <p className="text-gray-600 mb-4">
+          <p className="text-gray-300 mb-4">
             We're always looking to expand our resource collection. Contact us with your suggestions!
           </p>
           <a
             href="/contact"
-            className="inline-block px-6 py-2 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition"
+            className="inline-block px-8 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white rounded-xl font-semibold hover:from-primary-500 hover:to-primary-400 shadow-lg hover:shadow-glow transform hover:scale-105 transition-all duration-200 glow-border-hover"
           >
             Contact Us
           </a>

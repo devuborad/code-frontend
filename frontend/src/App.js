@@ -25,7 +25,7 @@ function AppContent() {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-gray-900 flex flex-col">
       {!isAdminRoute && <Navbar />}
       <div className="flex-grow">
         <Routes>

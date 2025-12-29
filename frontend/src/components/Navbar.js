@@ -34,70 +34,72 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-white shadow-lg sticky top-0 z-50">
+    <nav className="glass sticky top-0 z-50 shadow-soft border-b border-primary-500/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex">
-            <Link to="/" className="flex items-center">
-              <span className="text-2xl font-bold text-primary-600">Code Vimarsh</span>
+        <div className="flex justify-between h-20">
+          <div className="flex items-center">
+            <Link to="/" className="flex items-center group">
+              <span className="text-2xl font-bold gradient-text group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_10px_rgba(14,165,233,0.5)]">
+                Code Vimarsh
+              </span>
             </Link>
-            <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <div className="hidden sm:ml-8 sm:flex sm:space-x-2">
               <Link
                 to="/"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600"
+                className={`nav-box ${location.pathname === '/' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'}`}
               >
                 Home
               </Link>
               <Link
                 to="/events"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-700 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600"
+                className={`nav-box ${location.pathname === '/events' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'}`}
               >
                 Events
               </Link>
               <Link
                 to="/resources"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-700 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600"
+                className={`nav-box ${location.pathname === '/resources' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'}`}
               >
                 Resources
               </Link>
               <Link
                 to="/gallery"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-700 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600"
+                className={`nav-box ${location.pathname === '/gallery' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'}`}
               >
                 Gallery
               </Link>
               <Link
                 to="/announcements"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-700 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600"
+                className={`nav-box ${location.pathname === '/announcements' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'}`}
               >
                 Announcements
               </Link>
               <Link
                 to="/team"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-700 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600"
+                className={`nav-box ${location.pathname === '/team' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'}`}
               >
                 Team
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-700 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600"
+                className={`nav-box ${location.pathname === '/contact' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'}`}
               >
                 Contact
               </Link>
             </div>
           </div>
-          <div className="hidden sm:ml-6 sm:flex sm:items-center space-x-4">
+          <div className="hidden sm:ml-6 sm:flex sm:items-center space-x-3">
             {isAuthenticated ? (
               <>
                 <Link
                   to="/dashboard"
-                  className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700"
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-500 rounded-lg hover:from-primary-500 hover:to-primary-400 shadow-lg hover:shadow-glow transform hover:-translate-y-0.5 transition-all duration-200 glow-border-hover"
                 >
                   Profile
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
+                  className="px-5 py-2.5 text-sm font-medium text-gray-200 bg-gray-800 border border-gray-700 rounded-lg hover:bg-gray-700 hover:border-gray-600 shadow-sm hover:shadow transition-all duration-200"
                 >
                   Logout
                 </button>
@@ -106,13 +108,13 @@ const Navbar = () => {
               <>
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600"
+                  className="px-5 py-2.5 text-sm font-medium text-gray-300 hover:text-primary-300 transition-colors duration-200"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700"
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-500 rounded-lg hover:from-primary-500 hover:to-primary-400 shadow-lg hover:shadow-glow transform hover:-translate-y-0.5 transition-all duration-200 glow-border-hover"
                 >
                   Sign Up
                 </Link>
@@ -122,7 +124,7 @@ const Navbar = () => {
           <div className="sm:hidden flex items-center">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-600 hover:bg-gray-100"
+              className="inline-flex items-center justify-center p-2 rounded-lg text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 transition-colors duration-200"
             >
               <svg
                 className="h-6 w-6"
@@ -151,53 +153,67 @@ const Navbar = () => {
         </div>
       </div>
       {isMenuOpen && (
-        <div className="sm:hidden">
-          <div className="pt-2 pb-3 space-y-1">
+        <div className="sm:hidden animate-slide-down border-t border-primary-500/30 bg-gray-900/95 backdrop-blur-md">
+          <div className="pt-2 pb-4 space-y-2 px-4">
             <Link
               to="/"
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+              className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 nav-box ${
+                location.pathname === '/' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
               Home
             </Link>
             <Link
               to="/events"
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+              className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 nav-box ${
+                location.pathname === '/events' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
               Events
             </Link>
             <Link
               to="/resources"
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+              className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 nav-box ${
+                location.pathname === '/resources' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
               Resources
             </Link>
             <Link
               to="/gallery"
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+              className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 nav-box ${
+                location.pathname === '/gallery' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
               Gallery
             </Link>
             <Link
               to="/announcements"
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+              className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 nav-box ${
+                location.pathname === '/announcements' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
               Announcements
             </Link>
             <Link
               to="/team"
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+              className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 nav-box ${
+                location.pathname === '/team' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
               Team
             </Link>
             <Link
               to="/contact"
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+              className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 nav-box ${
+                location.pathname === '/contact' ? 'active text-primary-300' : 'text-gray-300 hover:text-primary-300'
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
               Contact
@@ -206,7 +222,7 @@ const Navbar = () => {
               <>
                 <Link
                   to="/dashboard"
-                  className="block px-3 py-2 text-base font-medium text-white bg-primary-600 hover:bg-primary-700"
+                  className="block px-4 py-3 text-base font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-500 rounded-lg hover:from-primary-500 hover:to-primary-400 mt-2 glow-border-hover"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Profile
@@ -216,7 +232,7 @@ const Navbar = () => {
                     handleLogout();
                     setIsMenuOpen(false);
                   }}
-                  className="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+                  className="block w-full text-left px-4 py-3 text-base font-medium text-gray-300 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition-all duration-200"
                 >
                   Logout
                 </button>
@@ -225,14 +241,14 @@ const Navbar = () => {
               <>
                 <Link
                   to="/login"
-                  className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+                  className="block px-4 py-3 text-base font-medium text-gray-300 hover:text-primary-300 hover:bg-primary-900/20 rounded-lg transition-all duration-200"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="block px-3 py-2 text-base font-medium text-white bg-primary-600 hover:bg-primary-700"
+                  className="block px-4 py-3 text-base font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-500 rounded-lg hover:from-primary-500 hover:to-primary-400 mt-2 glow-border-hover"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Sign Up
